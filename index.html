@@ -166,12 +166,12 @@ footer{color:var(--muted);font-size:13px;text-align:center;padding:24px 0 40px}
     <div><label for="si">الموقع</label><select id="si"><option value="">كل المواقع</option></select></div>
     <div class="chips">
       <span class="rdyw"><label class="chip rdy"><input type="checkbox" id="rdy"> جاهز بالكامل فقط</label><button type="button" class="qm" id="rdyq" aria-expanded="false" aria-controls="rdyhelp" aria-label="ما معنى جاهز بالكامل؟">؟</button></span>
-      <label class="chip"><input type="checkbox" id="nosu"> بدون تسجيل</label>
+      <label class="chip"><input type="checkbox" id="nosu"> بدون تسجيل حساب</label>
       <label class="chip"><input type="checkbox" id="ans"> فيه إجابات</label>
       <label class="chip"><input type="checkbox" id="hide"> إخفاء ما أنهيته</label>
       <label class="chip" id="deadchip" hidden><input type="checkbox" id="showdead"> إظهار الروابط المعطّلة</label>
     </div>
-    <div class="help" id="rdyhelp" hidden><b>جاهز بالكامل</b> = امتحان اجتمعت فيه كل الشروط: كامل بكل أجزائه · فيه إجابات · بدون تسجيل · فيه صوت إن كان استماعًا · رابطه يعمل. إذا نقص شرط واحد لا تظهر الشارة.</div>
+    <div class="help" id="rdyhelp" hidden><b>جاهز بالكامل</b> = امتحان اجتمعت فيه كل الشروط: كامل بكل أجزائه · فيه إجابات · بدون تسجيل حساب · فيه صوت إن كان استماعًا · رابطه يعمل. إذا نقص شرط واحد لا تظهر الشارة.</div>
   </div>
 
   <div class="bar"><span id="count"></span>
@@ -205,7 +205,7 @@ footer{color:var(--muted);font-size:13px;text-align:center;padding:24px 0 40px}
     </ul>
     <h2 style="margin-top:20px">الأدوات على بطاقات الامتحانات الكاملة</h2>
     <ul>
-      <li><span class="b ready">جاهز بالكامل</span> امتحان كامل بكل أجزائه، فيه إجابات، لا يطلب تسجيلًا، وفيه صوت إن كان استماعًا، ورابطه لم يفشل في آخر فحص.</li>
+      <li><span class="b ready">جاهز بالكامل</span> امتحان كامل بكل أجزائه، فيه إجابات، لا يطلب تسجيل حساب، وفيه صوت إن كان استماعًا، ورابطه لم يفشل في آخر فحص.</li>
       <li><b>المؤقت</b> بالوقت الرسمي على الكمبيوتر: الاستماع 30 دقيقة ثم دقيقتان للمراجعة، القراءة 60 دقيقة، الكتابة 20 دقيقة للمهمة الأولى ثم 40 للثانية، المحادثة نحو 13 دقيقة مقسّمة على الأجزاء الثلاثة. يبقى المؤقت شغّالًا حتى لو أغلقت الصفحة وعدت إليها.</li>
       <li><b>حاسبة الدرجة</b> للاستماع والقراءة: اكتب عدد إجاباتك الصحيحة من 40 فتظهر الدرجة التقريبية حسب الجداول التي تنشرها IDP، وتُحفظ في «درجاتي». الجدول الرسمي متوسط، وقد يختلف نصف درجة بين نسخة وأخرى.</li>
       <li>الكتابة والمحادثة يصححهما ممتحِن، لذلك نضع على بطاقاتهما رابط معايير التقييم الرسمية من ielts.org.</li>
@@ -228,7 +228,7 @@ footer{color:var(--muted);font-size:13px;text-align:center;padding:24px 0 40px}
 const SEC={listening:"الاستماع",reading:"القراءة",writing:"الكتابة",speaking:"المحادثة",full:"منصات تجريبية"};
 const TYP={A:"أكاديمي",GT:"عام",Both:"أكاديمي وعام"};
 const TIER={official:"رسمي",independent:"موقع مستقل",unattributed:"مجمّع",recall:"من ذاكرة الممتحنين"};
-const SU={no:"بدون تسجيل",yes:"حساب مجاني",maybe:"قد يتطلب حسابًا",booking:"مع حجز الامتحان",unknown:""};
+const SU={no:"بدون تسجيل حساب",yes:"حساب مجاني",maybe:"قد يتطلب حسابًا",booking:"مع حجز الامتحان",unknown:""};
 const TIER_RANK={official:0,independent:1,unattributed:2,recall:3};
 const items=(window.DATA||[]).map((r,i)=>({id:i,s:r[0],t:r[1],title:r[2],site:r[3],url:r[4],ans:r[5],au:r[6],fmt:r[7],su:r[8],tier:r[9],cnt:r[10],part:r[11],f:r[12],links:r[13]||[]}));
 const SEC_RANK={listening:0,reading:1,writing:2,speaking:3,full:4};
@@ -243,7 +243,8 @@ const $=id=>document.getElementById(id);
 const LK=window.LINKS||{dead:{}}; const DEAD=LK.dead||{};
 const isDead=i=>!!DEAD[i.url];
 const MULTI=/ielts-up\.com\/(listening|reading)\/.*\.1\.html|ieltsbuddy\.com\/.*(section-1|part-1)|ielts-writing\.info\/.*Passage_1|ielts-blog\.com\/.*section-1|examenglish\.com\/IELTS\/IELTS_listening_test/i;
-const isReady=i=>i.f===1&&i.ans===1&&i.su==="no"&&(i.s!=="listening"||i.au===1)&&!isDead(i)&&i.s!=="full";
+const unver=i=>/لم تُفحص/.test(i.cnt||"");
+const isReady=i=>i.f===1&&i.ans===1&&i.su==="no"&&(i.s!=="listening"||i.au===1)&&!isDead(i)&&i.s!=="full"&&!unver(i);
 // official computer-delivered timings (ielts.org / IDP / British Council)
 const TIMES={listening:[["الاستماع: Section 1–4",30],["مراجعة الإجابات",2]],reading:[["القراءة: 3 قطع",60]],
   writing:[["Task 1",20],["Task 2",40]],speaking:[["Part 1",5],["Part 2: التحضير",1],["Part 2: الحديث",2],["Part 3",5]]};
@@ -325,7 +326,7 @@ function card(i){
   else if(i.s==="listening"&&i.f===1) badges.push(`<span class="b">${i.au===0?"بدون صوت":"الصوت غير مؤكد"}</span>`);
   if(i.f===1&&!i.links.length&&MULTI.test(i.url)) badges.push(`<span class="b" title="الرابط يفتح الجزء الأول، وزر Next في الصفحة يكمل بقية الأجزاء">يكمل في صفحات تالية</span>`);
   if(SU[i.su]) badges.push(`<span class="b">${SU[i.su]}</span>`);
-  const extra=[i.fmt,i.cnt&&i.cnt.length<40?i.cnt:""].filter(Boolean).join(" · ");
+  const extra=[i.fmt,i.cnt&&i.cnt.length<40&&!unver(i)?i.cnt:""].filter(Boolean).join(" · ");
   return `<article class="card ${i.s}${done[i.url]?" done":""}">
     <div class="meta">${badges.join("")}</div>
     <h3>${esc(i.title)}</h3>
