@@ -21,6 +21,7 @@
 :root[data-theme=dark]{color-scheme:dark;--ink:#e8ecf5;--ink2:#c2c9d8;--muted:#9aa3b8;--line:#2a3350;--bg:#0d1427;--card:#141c33;--brand:#7fb3e8;--brand2:#1b2b47}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 *{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
 html,body{margin:0}
 body{font-family:"Readex Pro",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;font-size:15px}
 a{color:inherit}
@@ -74,6 +75,57 @@ nav.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:26px 0 14px}
 .sub button{font:inherit;font-size:14px;border:0;background:none;color:var(--ink2);padding:7px 14px;border-radius:9px;cursor:pointer}
 .sub button.on{background:#111827;color:#fff;font-weight:600}
 .sub small{opacity:.75;margin-inline-start:4px}
+:root[data-theme=dark] .sub button.on,:root[data-theme=dark] .b.fullb{background:#7fb3e8;color:#0b1830}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .sub button.on,:root:not([data-theme=light]) .b.fullb{background:#7fb3e8;color:#0b1830}}
+.b.ready{background:#dcfce7;color:#166534;font-weight:600}
+.b.dead{background:#fee2e2;color:#b91c1c;font-weight:600}
+.b.score{background:var(--brand2);color:var(--brand);font-weight:600}
+.panel .chip.rdy{border-color:#16a34a;color:#166534;font-weight:600}
+.rdyw{display:inline-flex;align-items:center;gap:4px}
+.qm{font:inherit;font-size:13px;font-weight:700;width:28px;height:28px;border-radius:50%;border:1px solid #16a34a;background:var(--card);color:#166534;cursor:pointer;flex:none}
+.help{grid-column:1/-1;font-size:13.5px;background:#f0fdf4;color:#14532d;border:1px solid #bbf7d0;border-radius:10px;padding:9px 12px;line-height:1.7}
+:root[data-theme=dark] .help{background:#052e16;color:#bbf7d0;border-color:#166534}
+:root[data-theme=dark] .qm,:root[data-theme=dark] .panel .chip.rdy{color:#86efac}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .help{background:#052e16;color:#bbf7d0;border-color:#166534}:root:not([data-theme=light]) .qm,:root:not([data-theme=light]) .panel .chip.rdy{color:#86efac}}
+.calc .next{display:none}.calc .next.on{display:inline-block}
+:root[data-theme=dark] .b.ready{background:#14532d;color:#bbf7d0}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .b.ready{background:#14532d;color:#bbf7d0}:root:not([data-theme=light]) .b.dead{background:#450a0a;color:#fecaca}}
+:root[data-theme=dark] .b.dead{background:#450a0a;color:#fecaca}
+.tools{display:flex;gap:6px;flex-wrap:wrap}
+.tools button,.tools a{font:inherit;font-size:12.5px;border:1px solid var(--line);background:var(--bg);color:var(--ink2);border-radius:8px;padding:4px 10px;cursor:pointer;text-decoration:none}
+.tools button:hover,.tools a:hover{border-color:var(--brand);color:var(--brand)}
+.calc{display:none;gap:8px;align-items:center;flex-wrap:wrap;background:var(--bg);border-radius:10px;padding:8px 10px;font-size:13px}
+.calc.on{display:flex}
+.calc input,.calc select{font:inherit;width:70px;padding:5px 8px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
+.calc select{width:auto}
+.calc output{font-weight:700;color:var(--brand);min-width:70px}
+.calc .err{color:#b91c1c;font-size:12px;width:100%}
+.calc small{color:var(--muted);width:100%}
+#timer{position:fixed;inset:auto 0 0 0;z-index:50;background:#0b2545;color:#fff;display:none;box-shadow:0 -6px 20px rgba(0,0,0,.2)}
+#timer.on{display:block}
+#timer .in{max-width:1180px;margin:0 auto;padding:10px 18px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+#timer .clk{font-size:26px;font-weight:700;direction:ltr;font-variant-numeric:tabular-nums;min-width:96px;text-align:center}
+#timer .clk.low{color:#fca5a5}
+#timer .lab{flex:1;min-width:160px;font-size:14px;line-height:1.4}
+#timer .lab b{display:block;font-size:15px}
+#timer .prog{height:4px;background:rgba(255,255,255,.15)}
+#timer .prog i{display:block;height:100%;background:#7fb3e8;width:0}
+#timer button{font:inherit;font-size:13px;border:1px solid rgba(255,255,255,.4);background:none;color:#fff;border-radius:8px;padding:6px 12px;cursor:pointer}
+body.timing{padding-bottom:84px}
+#mine{display:none;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;margin:0 0 14px}
+#mine.on{display:block}
+#mine h3{margin:0 0 8px;font-size:16px}
+#mine table{width:100%;border-collapse:collapse;font-size:13.5px}
+#mine td,#mine th{padding:6px 4px;border-bottom:1px solid var(--line);text-align:start}
+#mine td.t{direction:ltr;text-align:left}
+#mine .avg{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-bottom:12px}
+#mine .avg div{background:var(--bg);border-radius:10px;padding:10px;text-align:center;font-size:13px;color:var(--muted)}
+#mine .avg b{display:block;font-size:20px;color:var(--ink)}
+#mine .ov{display:flex;gap:8px;flex-wrap:wrap;align-items:end;margin:12px 0 4px;font-size:13px}
+#mine .ov label{display:flex;flex-direction:column;gap:3px;color:var(--muted)}
+#mine .ov select{font:inherit;padding:5px 8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+#mine .ov output{font-size:18px;font-weight:700;color:var(--brand);padding:4px 10px}
+#mine .x{border:0;background:none;color:var(--muted);cursor:pointer;font:inherit}
 .more{display:flex;justify-content:center;margin:20px 0}
 .empty{text-align:center;color:var(--muted);padding:40px}
 section.info{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px 22px;margin:30px 0}
@@ -113,14 +165,19 @@ footer{color:var(--muted);font-size:13px;text-align:center;padding:24px 0 40px}
       <select id="ti"><option value="">الكل</option><option value="official">رسمي</option><option value="independent">موقع مستقل</option><option value="unattributed">مجمّع (المصدر غير معلن)</option><option value="recall">من ذاكرة الممتحنين</option></select></div>
     <div><label for="si">الموقع</label><select id="si"><option value="">كل المواقع</option></select></div>
     <div class="chips">
+      <span class="rdyw"><label class="chip rdy"><input type="checkbox" id="rdy"> جاهز بالكامل فقط</label><button type="button" class="qm" id="rdyq" aria-expanded="false" aria-controls="rdyhelp" aria-label="ما معنى جاهز بالكامل؟">؟</button></span>
       <label class="chip"><input type="checkbox" id="nosu"> بدون تسجيل</label>
       <label class="chip"><input type="checkbox" id="ans"> فيه إجابات</label>
       <label class="chip"><input type="checkbox" id="hide"> إخفاء ما أنهيته</label>
+      <label class="chip" id="deadchip" hidden><input type="checkbox" id="showdead"> إظهار الروابط المعطّلة</label>
     </div>
+    <div class="help" id="rdyhelp" hidden><b>جاهز بالكامل</b> = امتحان اجتمعت فيه كل الشروط: كامل بكل أجزائه · فيه إجابات · بدون تسجيل · فيه صوت إن كان استماعًا · رابطه يعمل. إذا نقص شرط واحد لا تظهر الشارة.</div>
   </div>
 
   <div class="bar"><span id="count"></span>
-    <span><button class="btn" id="rnd">امتحان عشوائي</button> <button class="btn" id="reset">مسح الفلاتر</button></span></div>
+    <span><button class="btn" id="minebtn">درجاتي</button> <button class="btn" id="rnd">امتحان عشوائي</button> <button class="btn" id="reset">مسح الفلاتر</button></span></div>
+
+  <section id="mine" aria-label="درجاتي"></section>
 
   <div class="grid" id="grid"></div>
   <div class="more"><button class="btn solid" id="more">عرض المزيد</button></div>
@@ -146,11 +203,26 @@ footer{color:var(--muted);font-size:13px;text-align:center;padding:24px 0 40px}
       <li>بعض المواقع تطلب حسابًا مجانيًا لحل الامتحان، وتجد ذلك مكتوبًا على البطاقة.</li>
       <li>علامة «أنهيته» تُحفظ في متصفحك فقط.</li>
     </ul>
+    <h2 style="margin-top:20px">الأدوات على بطاقات الامتحانات الكاملة</h2>
+    <ul>
+      <li><span class="b ready">جاهز بالكامل</span> امتحان كامل بكل أجزائه، فيه إجابات، لا يطلب تسجيلًا، وفيه صوت إن كان استماعًا، ورابطه لم يفشل في آخر فحص.</li>
+      <li><b>المؤقت</b> بالوقت الرسمي على الكمبيوتر: الاستماع 30 دقيقة ثم دقيقتان للمراجعة، القراءة 60 دقيقة، الكتابة 20 دقيقة للمهمة الأولى ثم 40 للثانية، المحادثة نحو 13 دقيقة مقسّمة على الأجزاء الثلاثة. يبقى المؤقت شغّالًا حتى لو أغلقت الصفحة وعدت إليها.</li>
+      <li><b>حاسبة الدرجة</b> للاستماع والقراءة: اكتب عدد إجاباتك الصحيحة من 40 فتظهر الدرجة التقريبية حسب الجداول التي تنشرها IDP، وتُحفظ في «درجاتي». الجدول الرسمي متوسط، وقد يختلف نصف درجة بين نسخة وأخرى.</li>
+      <li>الكتابة والمحادثة يصححهما ممتحِن، لذلك نضع على بطاقاتهما رابط معايير التقييم الرسمية من ielts.org.</li>
+      <li>الروابط تُفحص تلقائيًا كل أسبوع. الرابط الذي يفشل مرتين متتاليتين يُخفى ويظهر عليه «الرابط معطّل»، ويمكنك إظهاره من الفلاتر.</li>
+    </ul>
   </section>
 </main>
-<footer>آخر فحص للروابط: 18 ديسمبر 2026 · هذا دليل روابط فقط، وكل امتحان ملك لموقعه الأصلي.</footer>
+<footer><span id="lc">آخر فحص يدوي للروابط: 18 ديسمبر 2026</span> · هذا دليل روابط فقط، وكل امتحان ملك لموقعه الأصلي.</footer>
+
+<div id="timer" role="timer" aria-live="off"><div class="prog"><i id="tprog"></i></div><div class="in">
+  <div class="clk" id="tclk">00:00</div>
+  <div class="lab"><b id="tstage"></b><span id="ttitle"></span></div>
+  <button id="tpause">إيقاف مؤقت</button><button id="tstop">إنهاء</button>
+</div></div>
 
 <script src="data.js"></script>
+<script src="links_status.js"></script>
 <script>
 (function(){
 const SEC={listening:"الاستماع",reading:"القراءة",writing:"الكتابة",speaking:"المحادثة",full:"منصات تجريبية"};
@@ -168,6 +240,25 @@ const pk=t=>{const k=sk(t);const m=k.match(/\b(?:part|section)\s*(\d)\b/);return
 items.forEach(i=>i.k=pk(i.title));
 items.sort((a,b)=>TIER_RANK[a.tier]-TIER_RANK[b.tier]||SEC_RANK[a.s]-SEC_RANK[b.s]||col.compare(a.site,b.site)||col.compare(a.k,b.k));
 const $=id=>document.getElementById(id);
+const LK=window.LINKS||{dead:{}}; const DEAD=LK.dead||{};
+const isDead=i=>!!DEAD[i.url];
+const MULTI=/ielts-up\.com\/(listening|reading)\/.*\.1\.html|ieltsbuddy\.com\/.*(section-1|part-1)|ielts-writing\.info\/.*Passage_1|ielts-blog\.com\/.*section-1|examenglish\.com\/IELTS\/IELTS_listening_test/i;
+const isReady=i=>i.f===1&&i.ans===1&&i.su==="no"&&(i.s!=="listening"||i.au===1)&&!isDead(i)&&i.s!=="full";
+// official computer-delivered timings (ielts.org / IDP / British Council)
+const TIMES={listening:[["الاستماع: Section 1–4",30],["مراجعة الإجابات",2]],reading:[["القراءة: 3 قطع",60]],
+  writing:[["Task 1",20],["Task 2",40]],speaking:[["Part 1",5],["Part 2: التحضير",1],["Part 2: الحديث",2],["Part 3",5]]};
+const totalMin=s=>TIMES[s].reduce((a,x)=>a+x[1],0);
+// raw score (out of 40) -> band, published by IDP (official partner); consistent with ielts.org reference points
+const BANDS={L:[[39,9],[37,8.5],[35,8],[32,7.5],[30,7],[26,6.5],[23,6],[18,5.5],[16,5],[13,4.5],[11,4]],
+  A:[[39,9],[37,8.5],[35,8],[33,7.5],[30,7],[27,6.5],[23,6],[19,5.5],[15,5],[13,4.5],[10,4],[8,3.5],[6,3],[4,2.5]],
+  GT:[[40,9],[39,8.5],[37,8],[36,7.5],[34,7],[32,6.5],[30,6],[27,5.5],[23,5],[19,4.5],[15,4],[12,3.5],[9,3]]};
+const band=(tab,raw)=>{for(const [m,b] of BANDS[tab]) if(raw>=m) return b; return null};
+const fmtB=b=>b==null?"":Number(b).toFixed(1);
+const minB=tab=>BANDS[tab][BANDS[tab].length-1][1];
+const DESC={writing:"https://ielts.org/cdn/ielts-downloadable-assets/ielts-guidance-and-support/ielts-guides/ielts-writing-band-descriptors.pdf",
+  speaking:"https://ielts.org/cdn/ielts-downloadable-assets/ielts-guidance-and-support/ielts-guides/ielts-speaking-band-descriptors.pdf"};
+let scores={}; try{scores=JSON.parse(localStorage.getItem("ielts_scores")||"{}")}catch(e){}
+const saveScores=()=>{try{localStorage.setItem("ielts_scores",JSON.stringify(scores))}catch(e){}};
 let done={}; try{done=JSON.parse(localStorage.getItem("ielts_done")||"{}")}catch(e){}
 const saveDone=()=>{try{localStorage.setItem("ielts_done",JSON.stringify(done))}catch(e){}};
 let sec="", mode="", shown=60, list=[];
@@ -199,7 +290,7 @@ function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;","
 function filter(){
   const q=$("q").value.trim().toLowerCase(), ty=$("ty").value, ti=$("ti").value, si=$("si").value;
   return items.filter(i=>(!sec||i.s===sec)&&(!ty||i.t===ty||i.t==="Both")&&(!ti||i.tier===ti)&&(!si||i.site===si)
-    &&(!mode||(mode==="full"?i.f===1:i.f!==1))&&(!$("nosu").checked||i.su==="no")&&(!$("ans").checked||i.ans===1)&&(!$("hide").checked||!done[i.url])
+    &&(!mode||(mode==="full"?i.f===1:i.f!==1))&&(!$("rdy").checked||isReady(i))&&($("showdead").checked||!isDead(i))&&(!$("nosu").checked||i.su==="no")&&(!$("ans").checked||i.ans===1)&&(!$("hide").checked||!done[i.url])
     &&(!q||(i.title+" "+i.site+" "+i.fmt).toLowerCase().includes(q)));
 }
 function desc(i){
@@ -225,9 +316,14 @@ function desc(i){
 }
 function card(i){
   const badges=[`<span class="b sec ${i.s}">${SEC[i.s]}</span>`,`<span class="b">${TYP[i.t]}</span>`,`<span class="b ${i.tier}">${TIER[i.tier]}</span>`];
-  if(i.f===1) badges.push(`<span class="b fullb">امتحان كامل</span>`);
+  if(isDead(i)) badges.unshift(`<span class="b dead">الرابط معطّل</span>`);
+  if(isReady(i)) badges.push(`<span class="b ready">جاهز بالكامل</span>`);
+  else if(i.f===1) badges.push(`<span class="b fullb">امتحان كامل</span>`);
+  const sc=scores[i.url]; if(sc) badges.push(`<span class="b score">درجتك ${fmtB(sc.b)}${sc.r!=null?` (${sc.r}/40)`:""}</span>`);
   if(i.ans===1) badges.push(`<span class="b">✓ إجابات</span>`);
   if(i.au===1) badges.push(`<span class="b">♪ صوت</span>`);
+  else if(i.s==="listening"&&i.f===1) badges.push(`<span class="b">${i.au===0?"بدون صوت":"الصوت غير مؤكد"}</span>`);
+  if(i.f===1&&!i.links.length&&MULTI.test(i.url)) badges.push(`<span class="b" title="الرابط يفتح الجزء الأول، وزر Next في الصفحة يكمل بقية الأجزاء">يكمل في صفحات تالية</span>`);
   if(SU[i.su]) badges.push(`<span class="b">${SU[i.su]}</span>`);
   const extra=[i.fmt,i.cnt&&i.cnt.length<40?i.cnt:""].filter(Boolean).join(" · ");
   return `<article class="card ${i.s}${done[i.url]?" done":""}">
@@ -236,9 +332,139 @@ function card(i){
     <p dir="auto" class="desc ${i.f===1?"ok":""}">${esc(desc(i))}</p>
     <div class="site">${esc(i.site)}${extra?" — "+esc(extra):""}</div>
     ${i.links.length?`<div class="parts">${i.links.map(([l,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(l)}</a>`).join("")}</div>`:""}
+    ${tools(i)}
     <div class="foot"><a class="open" href="${esc(i.url)}" target="_blank" rel="noopener noreferrer">افتح الامتحان ←</a>
     <label class="mark"><input type="checkbox" data-u="${esc(i.url)}" ${done[i.url]?"checked":""}> أنهيته</label></div></article>`;
 }
+function calcTab(i){return i.s==="listening"?"L":i.t==="GT"?"GT":i.t==="A"?"A":""}
+function tools(i){
+  if(i.f!==1||!TIMES[i.s]) return "";
+  const b=[`<button type="button" data-act="time" data-id="${i.id}">⏱ ابدأ بالمؤقت · ${totalMin(i.s)} د</button>`];
+  let calc="";
+  if(i.s==="listening"||i.s==="reading"){
+    b.push(`<button type="button" data-act="calc" data-id="${i.id}">احسب درجتي</button>`);
+    const tab=calcTab(i), sc=scores[i.url];
+    calc=`<div class="calc" id="calc${i.id}">
+      ${tab?"":`<select data-tab aria-label="نوع القراءة"><option value="A">أكاديمي</option><option value="GT">عام</option></select>`}
+      <label>إجاباتك الصحيحة <input type="number" min="0" max="40" step="1" inputmode="numeric" data-raw value="${sc&&sc.r!=null?sc.r:""}" aria-label="عدد الإجابات الصحيحة من 40"> / 40</label>
+      <output data-out>${sc?"Band "+fmtB(sc.b):""}</output>
+      <button type="button" class="btn" data-act="save" data-id="${i.id}">حفظ</button>
+      <button type="button" class="btn solid next" data-act="next" data-id="${i.id}">الامتحان التالي ←</button>
+      <span class="err" data-err hidden></span>
+      <small>تقريبي حسب جدول IDP الرسمي؛ قد يختلف نصف درجة بين نسخ الامتحان.</small></div>`;
+  } else if(DESC[i.s]){
+    b.push(`<a href="${DESC[i.s]}" target="_blank" rel="noopener noreferrer">معايير التقييم الرسمية</a>`);
+  }
+  return `<div class="tools">${b.join("")}</div>${calc}`;
+}
+function rawOf(box){
+  const v=box.querySelector("[data-raw]").value.trim();
+  if(v==="") return {err:"اكتب عدد الإجابات الصحيحة أولًا"};
+  const n=Number(v);
+  if(!Number.isInteger(n)||n<0||n>40) return {err:"اكتب رقمًا صحيحًا من 0 إلى 40"};
+  return {n};
+}
+function tabOf(i,box){const t=calcTab(i);if(t)return t;const s=box.querySelector("[data-tab]");return s?s.value:"A"}
+function showBand(i,box){
+  const r=rawOf(box), out=box.querySelector("[data-out]"), er=box.querySelector("[data-err]");
+  if(r.err){out.textContent="";return null}
+  er.hidden=true;
+  const tab=tabOf(i,box), b=band(tab,r.n);
+  out.textContent=b==null?`أقل من ${fmtB(minB(tab))}`:"Band "+fmtB(b);
+  return {b,n:r.n,tab};
+}
+const byId=id=>items.find(x=>x.id===+id);
+function nextOf(i){
+  const same=x=>x.s===i.s&&x.f===1&&x.url!==i.url&&!done[x.url]&&!isDead(x)&&(i.s!=="reading"||calcTab(x)===calcTab(i)||!calcTab(x)||!calcTab(i));
+  const pos=items.indexOf(i);
+  const order=items.slice(pos+1).concat(items.slice(0,pos));
+  return order.find(x=>same(x)&&isReady(x))||order.find(same)||null;
+}
+$("rdyq").onclick=()=>{const h=$("rdyhelp"),o=h.hidden;h.hidden=!o;$("rdyq").setAttribute("aria-expanded",String(o))};
+$("grid").addEventListener("click",e=>{
+  const el=e.target.closest("[data-act]"); if(!el) return;
+  const i=byId(el.dataset.id); if(!i) return;
+  if(el.dataset.act==="time"){startTimer(i);window.open(i.url,"_blank","noopener");}
+  if(el.dataset.act==="calc"){const box=$("calc"+i.id);box.classList.toggle("on");if(box.classList.contains("on"))box.querySelector("[data-raw]").focus();}
+  if(el.dataset.act==="save"){
+    const box=$("calc"+i.id), r=rawOf(box), er=box.querySelector("[data-err]");
+    if(r.err){er.textContent=r.err;er.hidden=false;return}
+    const res=showBand(i,box);
+    scores[i.url]={b:res.b,r:res.n,s:i.s,tab:res.tab,title:i.title,site:i.site,d:new Date().toISOString().slice(0,10)};
+    done[i.url]=1; saveScores(); saveDone(); drawMine(); run();
+    const nb=$("calc"+i.id); if(nb){nb.classList.add("on");const n=nextOf(i);const btn=nb.querySelector(".next");if(n){btn.classList.add("on");btn.title=n.title}}
+  }
+  if(el.dataset.act==="next"){const n=nextOf(i);if(n)window.open(n.url,"_blank","noopener");}
+});
+$("grid").addEventListener("input",e=>{
+  const box=e.target.closest(".calc"); if(!box) return;
+  const i=byId(box.id.slice(4)); box.querySelector("[data-err]").hidden=true; showBand(i,box);
+});
+
+// ---- timer (persists across reloads) ----
+let T=null; try{T=JSON.parse(localStorage.getItem("ielts_timer")||"null")}catch(e){}
+const saveT=()=>{try{T?localStorage.setItem("ielts_timer",JSON.stringify(T)):localStorage.removeItem("ielts_timer")}catch(e){}};
+let tick=null, lastStage=-1; const BASE_TITLE=document.title;
+function startTimer(i){
+  if(T&&!confirm("يوجد مؤقت شغّال لامتحان آخر. هل تريد إنهاءه وبدء مؤقت جديد؟")) return;
+  T={id:i.id,url:i.url,title:i.title,s:i.s,start:Date.now(),paused:0,pausedAt:null};lastStage=-1;saveT();runTimer();
+}
+function elapsed(){return ((T.pausedAt||Date.now())-T.start-T.paused)/1000}
+function beep(){try{const a=new (window.AudioContext||window.webkitAudioContext)(),o=a.createOscillator(),g=a.createGain();o.frequency.value=880;g.gain.value=.12;o.connect(g);g.connect(a.destination);o.start();setTimeout(()=>{o.stop();a.close()},350)}catch(e){} try{navigator.vibrate&&navigator.vibrate(300)}catch(e){}}
+const mmss=s=>{s=Math.max(0,Math.ceil(s));return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0")};
+function renderTimer(){
+  if(!T){$("timer").classList.remove("on");document.body.classList.remove("timing");document.title=BASE_TITLE;return}
+  $("timer").classList.add("on");document.body.classList.add("timing");
+  const st=TIMES[T.s]||TIMES.reading, total=totalMin(T.s)*60, el=elapsed();
+  let acc=0, k=0; for(;k<st.length;k++){ if(el<acc+st[k][1]*60) break; acc+=st[k][1]*60; }
+  const over=k>=st.length;
+  if(k!==lastStage){ if(lastStage!==-1) beep(); lastStage=k; }
+  const left=over?0:acc+st[k][1]*60-el;
+  $("tclk").textContent=mmss(left);
+  $("tclk").classList.toggle("low",!over&&left<=60);
+  $("tstage").textContent=over?"انتهى الوقت":st[k][0]+(st.length>1?` (${k+1}/${st.length})`:"");
+  $("ttitle").textContent=T.title+" · الكلي "+mmss(Math.max(0,total-el));
+  $("tprog").style.width=Math.min(100,el/total*100)+"%";
+  $("tpause").textContent=T.pausedAt?"استئناف":"إيقاف مؤقت";
+  $("tpause").hidden=over;
+  document.title=over?"⏱ انتهى الوقت · "+SEC[T.s]:`${T.pausedAt?"⏸":"⏱"} ${mmss(left)} · ${SEC[T.s]}`;
+  if(over){clearInterval(tick);tick=null}
+}
+function runTimer(){renderTimer();if(!tick&&T)tick=setInterval(renderTimer,500)}
+$("tpause").onclick=()=>{if(!T)return;if(T.pausedAt){T.paused+=Date.now()-T.pausedAt;T.pausedAt=null}else T.pausedAt=Date.now();saveT();renderTimer()};
+$("tstop").onclick=()=>{if(!T)return;const id=T.id,s=T.s;clearInterval(tick);tick=null;T=null;saveT();renderTimer();
+  if(s==="listening"||s==="reading"){const box=$("calc"+id);if(box){box.classList.add("on");box.scrollIntoView({behavior:"smooth",block:"center"});box.querySelector("[data-raw]").focus()}}};
+if(T){lastStage=-1;const el=elapsed(),st=TIMES[T.s]||[];let acc=0,k=0;for(;k<st.length;k++){if(el<acc+st[k][1]*60)break;acc+=st[k][1]*60}lastStage=k;runTimer();}
+
+// ---- my scores ----
+const SK={listening:"الاستماع",reading:"القراءة"};
+function drawMine(){
+  const rows=Object.entries(scores).sort((a,b)=>(b[1].d||"").localeCompare(a[1].d||""));
+  $("minebtn").textContent=rows.length?`درجاتي (${rows.length.toLocaleString("ar")})`:"درجاتي";
+  const avg=s=>{const v=rows.filter(([,x])=>x.s===s&&x.b!=null).slice(0,5).map(([,x])=>x.b);return v.length?Math.round(v.reduce((a,b)=>a+b,0)/v.length*2)/2:null};
+  const aL=avg("listening"), aR=avg("reading");
+  const opts=sel=>`<option value="">—</option>`+[9,8.5,8,7.5,7,6.5,6,5.5,5,4.5,4,3.5,3].map(b=>`<option ${sel===b?"selected":""}>${b.toFixed(1)}</option>`).join("");
+  $("mine").innerHTML=`<h3>درجاتي</h3>
+    ${rows.length?"":`<p style="margin:0 0 10px;color:var(--muted);font-size:14px">لم تحفظ أي درجة بعد. اضغط «احسب درجتي» على أي امتحان استماع أو قراءة كامل.</p>`}
+    <div class="avg"><div><b>${aL!=null?fmtB(aL):"—"}</b>متوسط الاستماع (آخر 5)</div><div><b>${aR!=null?fmtB(aR):"—"}</b>متوسط القراءة (آخر 5)</div></div>
+    <div class="ov" id="ov">
+      <label>الاستماع<select data-k>${opts(aL)}</select></label>
+      <label>القراءة<select data-k>${opts(aR)}</select></label>
+      <label>الكتابة<select data-k>${opts(null)}</select></label>
+      <label>المحادثة<select data-k>${opts(null)}</select></label>
+      <span>الدرجة الكلية التقديرية <output id="ovout">—</output></span>
+    </div>
+    <small style="color:var(--muted)">الكلية = متوسط المهارات الأربع مقرّبًا لأقرب نصف درجة (مثل 6.25 → 6.5، و6.125 → 6.0). أدخل الكتابة والمحادثة بتقديرك.</small>
+    ${rows.length?`<table style="margin-top:12px"><thead><tr><th>التاريخ</th><th>المهارة</th><th>الامتحان</th><th>الدرجة</th><th></th></tr></thead><tbody>${rows.map(([u,x])=>`<tr><td>${esc(x.d||"")}</td><td>${SK[x.s]||""}</td><td class="t"><a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(x.title||u)}</a></td><td>${x.b!=null?fmtB(x.b):"&lt;"+fmtB(minB(x.tab||"L"))} (${x.r}/40)</td><td><button class="x" data-del="${esc(u)}" aria-label="حذف">✕</button></td></tr>`).join("")}</tbody></table>`:""}`;
+  const ov=()=>{const v=[...$("ov").querySelectorAll("[data-k]")].map(s=>s.value);if(v.some(x=>x==="")){$("ovout").textContent="—";return}
+    const a=v.reduce((s,x)=>s+Number(x),0)/4;$("ovout").textContent=fmtB(Math.round(a*2)/2)};
+  $("ov").addEventListener("change",ov);ov();
+  $("mine").querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>{delete scores[b.dataset.del];saveScores();drawMine();run()});
+}
+$("minebtn").onclick=()=>{$("mine").classList.toggle("on");if($("mine").classList.contains("on"))$("mine").scrollIntoView({behavior:"smooth",block:"nearest"})};
+drawMine();
+if(LK.checked){const n=Object.keys(DEAD).length;$("lc").textContent=`آخر فحص تلقائي للروابط: ${LK.checked}${n?` · ${n.toLocaleString("ar")} رابط معطّل مخفي`:""}`;$("deadchip").hidden=!n}
+
 function run(){
   list=filter();
   $("count").textContent=`${list.length.toLocaleString("ar")} نتيجة`;
@@ -247,9 +473,9 @@ function run(){
 }
 $("grid").addEventListener("change",e=>{const u=e.target.dataset.u;if(!u)return;if(e.target.checked)done[u]=1;else delete done[u];saveDone();e.target.closest(".card").classList.toggle("done",e.target.checked);});
 ["q"].forEach(id=>$(id).addEventListener("input",()=>{shown=60;run()}));
-["ty","ti","si","nosu","ans","hide"].forEach(id=>$(id).addEventListener("change",()=>{shown=60;run()}));
+["ty","ti","si","nosu","ans","hide","rdy","showdead"].forEach(id=>$(id).addEventListener("change",()=>{shown=60;run()}));
 $("more").onclick=()=>{shown+=60;run()};
-$("reset").onclick=()=>{["q","ty","ti","si"].forEach(id=>$(id).value="");["nosu","ans","hide"].forEach(id=>$(id).checked=false);mode="";drawSub();shown=60;run()};
+$("reset").onclick=()=>{["q","ty","ti","si"].forEach(id=>$(id).value="");["nosu","ans","hide","rdy","showdead"].forEach(id=>$(id).checked=false);mode="";drawSub();shown=60;run()};
 $("rnd").onclick=()=>{const pool=list.filter(i=>!done[i.url]);if(!pool.length)return;const i=pool[Math.floor(Math.random()*pool.length)];window.open(i.url,"_blank","noopener");};
 fillSites();drawSub();run();
 addEventListener("claude:export",e=>e.detail.setRows("#grid",list.map(i=>({"المهارة":SEC[i.s],"النوع":TYP[i.t],"العنوان":i.title,"الموقع":i.site,"الرابط":i.url,"المصدر":TIER[i.tier]}))));
