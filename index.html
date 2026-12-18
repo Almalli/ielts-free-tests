@@ -65,6 +65,15 @@ nav.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:26px 0 14px}
 .foot{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:6px;border-top:1px dashed var(--line)}
 .open{font-weight:600;color:var(--brand);text-decoration:none}
 .mark{font-size:12px;color:var(--muted);display:flex;gap:5px;align-items:center;cursor:pointer}
+.b.fullb{background:#111827;color:#fff}
+.panel .chip.full{border-color:var(--brand);color:var(--brand);font-weight:600}
+.parts{display:flex;gap:6px;flex-wrap:wrap;direction:ltr}.parts a{font-size:12.5px;padding:3px 10px;border:1px solid var(--line);border-radius:8px;text-decoration:none;color:var(--brand)}
+.desc{margin:0;font-size:13px;font-weight:600;text-align:start;line-height:1.5;color:var(--ink2);background:var(--bg);border-radius:10px;padding:7px 10px}
+.desc.ok{border-inline-start:3px solid #111827}
+.sub{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 14px;padding:6px;background:var(--card);border:1px solid var(--line);border-radius:12px;width:fit-content;max-width:100%}
+.sub button{font:inherit;font-size:14px;border:0;background:none;color:var(--ink2);padding:7px 14px;border-radius:9px;cursor:pointer}
+.sub button.on{background:#111827;color:#fff;font-weight:600}
+.sub small{opacity:.75;margin-inline-start:4px}
 .more{display:flex;justify-content:center;margin:20px 0}
 .empty{text-align:center;color:var(--muted);padding:40px}
 section.info{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px 22px;margin:30px 0}
@@ -94,6 +103,7 @@ footer{color:var(--muted);font-size:13px;text-align:center;padding:24px 0 40px}
   <div class="stats" id="stats"></div>
 
   <nav class="tabs" id="tabs"></nav>
+  <nav class="sub" id="sub"></nav>
 
   <div class="panel">
     <div class="q"><label for="q">بحث</label><input id="q" type="search" placeholder="مثال: Mock Test 2026 أو British Council"></div>
@@ -131,6 +141,7 @@ footer{color:var(--muted);font-size:13px;text-align:center;padding:24px 0 40px}
     </ul>
     <h2 style="margin-top:20px">نصائح سريعة</h2>
     <ul>
+      <li>داخل كل مهارة اختر «امتحانات كاملة» لترى الامتحان بكل أجزائه: الاستماع 4 أقسام، القراءة 3 قطع، الكتابة المهمتان 1 و2، المحادثة الأجزاء 1 و2 و3.</li>
       <li>الاستماع واحد للأكاديمي والعام، لذلك يظهر في النوعين.</li>
       <li>بعض المواقع تطلب حسابًا مجانيًا لحل الامتحان، وتجد ذلك مكتوبًا على البطاقة.</li>
       <li>علامة «أنهيته» تُحفظ في متصفحك فقط.</li>
@@ -142,24 +153,42 @@ footer{color:var(--muted);font-size:13px;text-align:center;padding:24px 0 40px}
 <script src="data.js"></script>
 <script>
 (function(){
-const SEC={listening:"الاستماع",reading:"القراءة",writing:"الكتابة",speaking:"المحادثة",full:"امتحانات كاملة ومنصات"};
+const SEC={listening:"الاستماع",reading:"القراءة",writing:"الكتابة",speaking:"المحادثة",full:"منصات تجريبية"};
 const TYP={A:"أكاديمي",GT:"عام",Both:"أكاديمي وعام"};
 const TIER={official:"رسمي",independent:"موقع مستقل",unattributed:"مجمّع",recall:"من ذاكرة الممتحنين"};
 const SU={no:"بدون تسجيل",yes:"حساب مجاني",maybe:"قد يتطلب حسابًا",booking:"مع حجز الامتحان",unknown:""};
 const TIER_RANK={official:0,independent:1,unattributed:2,recall:3};
-const items=(window.DATA||[]).map((r,i)=>({id:i,s:r[0],t:r[1],title:r[2],site:r[3],url:r[4],ans:r[5],au:r[6],fmt:r[7],su:r[8],tier:r[9],cnt:r[10],part:r[11]}));
-items.sort((a,b)=>TIER_RANK[a.tier]-TIER_RANK[b.tier]);
+const items=(window.DATA||[]).map((r,i)=>({id:i,s:r[0],t:r[1],title:r[2],site:r[3],url:r[4],ans:r[5],au:r[6],fmt:r[7],su:r[8],tier:r[9],cnt:r[10],part:r[11],f:r[12],links:r[13]||[]}));
+const SEC_RANK={listening:0,reading:1,writing:2,speaking:3,full:4};
+const MON={january:"01",february:"02",march:"03",april:"04",may:"05",june:"06",july:"07",august:"08",september:"09",october:"10",november:"11",december:"12"};
+const NUM={one:"1",two:"2",three:"3",four:"4",five:"5",six:"6",seven:"7",eight:"8",nine:"9",ten:"10"};
+const col=new Intl.Collator("en",{numeric:true,sensitivity:"base"});
+const sk=t=>t.toLowerCase().replace(/\b(january|february|march|april|may|june|july|august|september|october|november|december)\b/g,m=>MON[m]).replace(/practise/g,"practice").replace(/\b(one|two|three|four|five|six|seven|eight|nine|ten)\b/g,m=>NUM[m]);
+const pk=t=>{const k=sk(t);const m=k.match(/\b(?:part|section)\s*(\d)\b/);return m&&!/\b(?:test|sample|reading|listening)\s*\d/.test(k)?"0 part "+m[1]+" "+k:k};
+items.forEach(i=>i.k=pk(i.title));
+items.sort((a,b)=>TIER_RANK[a.tier]-TIER_RANK[b.tier]||SEC_RANK[a.s]-SEC_RANK[b.s]||col.compare(a.site,b.site)||col.compare(a.k,b.k));
 const $=id=>document.getElementById(id);
 let done={}; try{done=JSON.parse(localStorage.getItem("ielts_done")||"{}")}catch(e){}
 const saveDone=()=>{try{localStorage.setItem("ielts_done",JSON.stringify(done))}catch(e){}};
-let sec="", shown=60, list=[];
+let sec="", mode="", shown=60, list=[];
 
 // stats & tabs
 const counts={}; items.forEach(i=>counts[i.s]=(counts[i.s]||0)+1);
 $("stats").innerHTML=Object.keys(SEC).map(k=>`<div class="stat ${k[0].toUpperCase()==="F"?"F":k[0].toUpperCase()}" data-s="${k}"><b>${(counts[k]||0).toLocaleString("ar")}</b><span>${SEC[k]}</span></div>`).join("");
 $("tabs").innerHTML=`<button class="tab on" data-s="">الكل (${items.length.toLocaleString("ar")})</button>`+Object.keys(SEC).map(k=>`<button class="tab" data-s="${k}">${SEC[k]}</button>`).join("");
-document.querySelectorAll("[data-s]").forEach(el=>el.onclick=()=>{sec=el.dataset.s;document.querySelectorAll(".tab").forEach(t=>t.classList.toggle("on",t.dataset.s===sec));shown=60;fillSites();run();document.getElementById("tabs").scrollIntoView({behavior:"smooth"});});
+document.querySelectorAll("[data-s]").forEach(el=>el.onclick=()=>{sec=el.dataset.s;document.querySelectorAll(".tab").forEach(t=>t.classList.toggle("on",t.dataset.s===sec));shown=60;fillSites();drawSub();run();document.getElementById("tabs").scrollIntoView({behavior:"smooth"});});
 
+const SUBN={listening:"Section 1–4",reading:"3 قطع",writing:"Task 1 و 2",speaking:"Part 1–3"};
+function drawSub(){
+  const base=items.filter(i=>!sec||i.s===sec);
+  const nf=base.filter(i=>i.f===1).length, np=base.length-nf;
+  if(sec==="full"){$("sub").style.display="none";mode="";return}
+  $("sub").style.display="";
+  const lbl=sec?SEC[sec]:"كل المهارات";
+  $("sub").innerHTML=[["","الكل",base.length],["full","امتحانات كاملة",nf],["part","أجزاء ونماذج",np]]
+    .map(([m,t,n])=>`<button data-m="${m}" class="${m===mode?"on":""}">${t}<small>${n.toLocaleString("ar")}</small></button>`).join("");
+  $("sub").querySelectorAll("button").forEach(b=>b.onclick=()=>{mode=b.dataset.m;shown=60;drawSub();run()});
+}
 function fillSites(){
   const cur=$("si").value; const m={};
   items.filter(i=>!sec||i.s===sec).forEach(i=>m[i.site]=(m[i.site]||0)+1);
@@ -170,11 +199,33 @@ function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;","
 function filter(){
   const q=$("q").value.trim().toLowerCase(), ty=$("ty").value, ti=$("ti").value, si=$("si").value;
   return items.filter(i=>(!sec||i.s===sec)&&(!ty||i.t===ty||i.t==="Both")&&(!ti||i.tier===ti)&&(!si||i.site===si)
-    &&(!$("nosu").checked||i.su==="no")&&(!$("ans").checked||i.ans===1)&&(!$("hide").checked||!done[i.url])
+    &&(!mode||(mode==="full"?i.f===1:i.f!==1))&&(!$("nosu").checked||i.su==="no")&&(!$("ans").checked||i.ans===1)&&(!$("hide").checked||!done[i.url])
     &&(!q||(i.title+" "+i.site+" "+i.fmt).toLowerCase().includes(q)));
+}
+function desc(i){
+  const t=i.title.toLowerCase(), pt=(i.part||"").toLowerCase(), all=t+" "+pt;
+  if(i.f===1){
+    if(i.s==="listening") return "Section 1 · 2 · 3 · 4";
+    if(i.s==="reading") return i.t==="GT"?"Section 1 · 2 · 3":"Passage 1 · 2 · 3";
+    if(i.s==="writing") return "Task 1 · Task 2";
+    if(i.s==="speaking") return "Part 1 · 2 · 3";
+  }
+  if(i.links&&i.links.length) return i.links.map(l=>l[0]).join(" · ");
+  if(i.s==="full") return "عدة مهارات";
+  const nums=[...new Set([...all.matchAll(/\b(?:parts?|sections?|passages?|tasks?|p)\s*(\d)\b/g)].map(x=>x[1]))];
+  const lab=i.s==="writing"?"Task ":i.s==="speaking"?"Part ":i.s==="reading"&&/passage/.test(all)?"Passage ":"Section ";
+  if(nums.length>1) return nums.map((n,k)=>(k?"":lab)+n).join(" · ")+" (منفصلة)";
+  const m=all.match(/\b(?:part|section|passage|task)\s*(\d)\b/);
+  if(i.s==="writing"){const a1=/task 1|t1\b|letter/.test(all),a2=/task 2|t2\b|essay/.test(all); if(a1&&!a2) return "Task 1 فقط"; if(a2&&!a1) return "Task 2 فقط";}
+  if(i.s==="speaking"&&/cue card|part 2/.test(all)&&!/p1|part 1/.test(all)) return "Part 2 فقط";
+  if(m) return lab+m[1]+" فقط";
+  if(i.s==="reading"&&/passage|single/.test(all+" "+(i.cnt||"").toLowerCase())) return "قطعة واحدة";
+  if(/sample task|\(paper\)|completion|matching|multiple choice|true\/false|t\/f\/ng|identifying|labelling|short-answer/.test(t)) return "نوع أسئلة واحد";
+  return "ليس امتحانًا كاملًا";
 }
 function card(i){
   const badges=[`<span class="b sec ${i.s}">${SEC[i.s]}</span>`,`<span class="b">${TYP[i.t]}</span>`,`<span class="b ${i.tier}">${TIER[i.tier]}</span>`];
+  if(i.f===1) badges.push(`<span class="b fullb">امتحان كامل</span>`);
   if(i.ans===1) badges.push(`<span class="b">✓ إجابات</span>`);
   if(i.au===1) badges.push(`<span class="b">♪ صوت</span>`);
   if(SU[i.su]) badges.push(`<span class="b">${SU[i.su]}</span>`);
@@ -182,7 +233,9 @@ function card(i){
   return `<article class="card ${i.s}${done[i.url]?" done":""}">
     <div class="meta">${badges.join("")}</div>
     <h3>${esc(i.title)}</h3>
+    <p dir="auto" class="desc ${i.f===1?"ok":""}">${esc(desc(i))}</p>
     <div class="site">${esc(i.site)}${extra?" — "+esc(extra):""}</div>
+    ${i.links.length?`<div class="parts">${i.links.map(([l,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(l)}</a>`).join("")}</div>`:""}
     <div class="foot"><a class="open" href="${esc(i.url)}" target="_blank" rel="noopener noreferrer">افتح الامتحان ←</a>
     <label class="mark"><input type="checkbox" data-u="${esc(i.url)}" ${done[i.url]?"checked":""}> أنهيته</label></div></article>`;
 }
@@ -196,9 +249,9 @@ $("grid").addEventListener("change",e=>{const u=e.target.dataset.u;if(!u)return;
 ["q"].forEach(id=>$(id).addEventListener("input",()=>{shown=60;run()}));
 ["ty","ti","si","nosu","ans","hide"].forEach(id=>$(id).addEventListener("change",()=>{shown=60;run()}));
 $("more").onclick=()=>{shown+=60;run()};
-$("reset").onclick=()=>{["q","ty","ti","si"].forEach(id=>$(id).value="");["nosu","ans","hide"].forEach(id=>$(id).checked=false);shown=60;run()};
+$("reset").onclick=()=>{["q","ty","ti","si"].forEach(id=>$(id).value="");["nosu","ans","hide"].forEach(id=>$(id).checked=false);mode="";drawSub();shown=60;run()};
 $("rnd").onclick=()=>{const pool=list.filter(i=>!done[i.url]);if(!pool.length)return;const i=pool[Math.floor(Math.random()*pool.length)];window.open(i.url,"_blank","noopener");};
-fillSites();run();
+fillSites();drawSub();run();
 addEventListener("claude:export",e=>e.detail.setRows("#grid",list.map(i=>({"المهارة":SEC[i.s],"النوع":TYP[i.t],"العنوان":i.title,"الموقع":i.site,"الرابط":i.url,"المصدر":TIER[i.tier]}))));
 })();
 </script>
